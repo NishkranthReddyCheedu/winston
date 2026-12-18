@@ -77,6 +77,8 @@ describe('Logger, ExceptionHandler', function () {
     });
 
     afterEach(async () => {
+      // Remove leftover uncaughtException listeners so later tests start clean.
+      winston.exceptions.unhandle();
       helpers.tryUnlink(filePath);
       jest.resetAllMocks();
     });
@@ -96,6 +98,11 @@ describe('Logger, ExceptionHandler', function () {
             ]
           });
           logger.exceptions.handle();
+        });
+
+        afterEach(function () {
+          logger.exceptions.unhandle();
+          logger.close();
         });
 
         it('when strings are thrown as errors', async () => {
