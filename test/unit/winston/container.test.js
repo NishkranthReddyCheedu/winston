@@ -11,8 +11,13 @@ const winston = require('../../../lib/winston');
 
 describe('Container', function () {
   describe('no transports', function () {
-    var container = new winston.Container();
+    var container;
     var defaultTest;
+
+    beforeEach(function () {
+      container = new winston.Container();
+      defaultTest = container.add('default-test');
+    });
 
     it('.add(default-test)', function () {
       defaultTest = container.add('default-test');
@@ -52,6 +57,10 @@ describe('Container', function () {
     var container = new winston.Container({ transports: transports });
     var all = {};
 
+    beforeEach(function () {
+      all.someLogger = container.get('some-logger');
+    });
+
     it('.get(some-logger)', function () {
       all.someLogger = container.get('some-logger');
       assume(all.someLogger._readableState.pipes).instanceOf(winston.transports.Http);
@@ -71,6 +80,10 @@ describe('Container', function () {
     var transport = new winston.transports.Http({ port: 9412 });
     var container = new winston.Container({ transports: transport });
     var all = {};
+
+    beforeEach(function () {
+      all.someLogger = container.get('some-logger');
+    });
 
     it('.get(some-logger)', function () {
       all.someLogger = container.get('some-logger');
